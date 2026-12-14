@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.regex.Pattern;
 
-/** Flaw 5 (PATCHED): authentication + input validation + object-level authorization + audit log. */
 public class PatchedImageServer {
     static final Map<String, Integer> SESSIONS = Map.of("tok-dr-aisha", 1, "tok-dr-ben", 2);
     static final Map<String, String> IMAGES = Map.of(
@@ -23,17 +22,17 @@ public class PatchedImageServer {
     }
 
     static void handle(HttpExchange ex) throws IOException {
-        // 1. Authentication
+        // Authentication
         Integer doctor = sessionDoctor(ex);
         if (doctor == null) { send(ex, 401, "{\"error\":\"Authentication required\"}"); return; }
 
-        // 2. Input validation (whitelist)
+        // Input validation (whitelist)
         String uid = param(ex.getRequestURI().getRawQuery(), "study_uid");
         if (uid == null || !STUDY_UID.matcher(uid).matches()) {
             send(ex, 400, "{\"error\":\"Invalid request\"}"); return;
         }
 
-        // 3. Authorization on EVERY request, using the identity from the server-side session
+        // Authorization on EVERY request, using the identity from the server-side session
         if (!POLICY.canView(doctor, uid) || !IMAGES.containsKey(uid)) {
             audit("DENIED", doctor, uid, ex);
             // Same response for "forbidden" and "does not exist": stops study_uid enumeration
