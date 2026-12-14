@@ -4,8 +4,7 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-/** Flaw 5 (VULNERABLE): GET /pacs/image/download?study_uid=...
- *  Authenticates the user but never checks that the doctor is assigned to the study. */
+ /*  Authenticates the user but never checks that the doctor is assigned to the study. */
 public class VulnerableImageServer {
     // session token -> doctor id (stands in for the server-side HTTP session)
     static final Map<String, Integer> SESSIONS = Map.of("tok-dr-aisha", 1, "tok-dr-ben", 2);
