@@ -27,10 +27,11 @@ javac -d out vulnerable\*.java patched\*.java
 Terminal 1: `java -cp out VulnerableImageServer`
 Terminal 2: `java -cp out PatchedImageServer`
 Terminal 3: 
-- for VulnerableImageServer: dr.Aisha access S-1001 (own study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
-dr.Aisha access S-2002 (other doctor's study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-2002"`
-no session `curl.exe -i -H "Cookie: SESSION=" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
-malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-3003"`
+- for VulnerableImageServer:
+  - dr.Aisha access S-1001 (own study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
+  - dr.Aisha access S-2002 (other doctor's study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-2002"`
+  - no session `curl.exe -i -H "Cookie: SESSION=" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
+  - malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-3003"`
 - for PatchedImageServer: dr.Aisha access S-1001 (own study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=S-1001"`
 dr.Aisha access S-2002 (other doctor's study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=S-2002"`
 no session `curl.exe -i -H "Cookie: SESSION=" "http://localhost:8082/pacs/image/download?study_uid=S-1001"`
