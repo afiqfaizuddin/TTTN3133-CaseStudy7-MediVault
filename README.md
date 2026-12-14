@@ -33,12 +33,12 @@ Terminal 3:
   - dr.Aisha access S-1001 (own study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
   - dr.Aisha access S-2002 (other doctor's study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-2002"`
   - no session `curl.exe -i -H "Cookie: SESSION=" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`
-  - malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S101"`
+  - malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=abc123"`
 - for PatchedImageServer:
   - dr.Aisha access S-1001 (own study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=S-1001"`
   - dr.Aisha access S-2002 (other doctor's study) `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=S-2002"`
   - no session `curl.exe -i -H "Cookie: SESSION=" "http://localhost:8082/pacs/image/download?study_uid=S-1001"`
-  - malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=S101"`
+  - malformed study_uid `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8082/pacs/image/download?study_uid=abc123"`
 
 ## Expected results (Dr. Aisha, assigned to S-1001)
 | Request | Vulnerable (8081) | Patched (8082) |
