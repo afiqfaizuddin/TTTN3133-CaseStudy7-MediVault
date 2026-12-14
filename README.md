@@ -26,7 +26,9 @@ javac -d out vulnerable\*.java patched\*.java
 ```
 Terminal 1: `java -cp out VulnerableImageServer`
 Terminal 2: `java -cp out PatchedImageServer`
-Terminal 3: `test_flaw5.bat 8081` then `test_flaw5.bat 8082`
+Terminal 3: 
+- for VulnerableImageServer: `curl.exe -i -H "Cookie: SESSION=tok-dr-aisha" "http://localhost:8081/pacs/image/download?study_uid=S-1001"`  then
+- `test_flaw5.bat 8082`
 
 ## Expected results (Dr. Aisha, assigned to S-1001)
 | Request | Vulnerable (8081) | Patched (8082) |
